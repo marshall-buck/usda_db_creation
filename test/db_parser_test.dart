@@ -76,8 +76,7 @@ void main() {
           '"description": "Beverages"',
           '"description": "Not A Category"',
         );
-        when(() => mockFileLoaderService.loadData(filePath: 'fake'))
-            .thenReturn(unknownCategoryFile);
+        when(() => mockFileLoaderService.loadData(filePath: 'fake')).thenReturn(unknownCategoryFile);
         final dbParser = DBParser.init(filePath: 'fake', fileService: mockFileLoaderService);
 
         expect(
@@ -94,8 +93,7 @@ void main() {
           '"description": "Beverages"',
           '"description": "Not A Category"',
         );
-        when(() => mockFileLoaderService.loadData(filePath: 'fake'))
-            .thenReturn(unknownCategoryFile);
+        when(() => mockFileLoaderService.loadData(filePath: 'fake')).thenReturn(unknownCategoryFile);
         final dbParser = DBParser.init(filePath: 'fake', fileService: mockFileLoaderService);
 
         final res = dbParser.createFoodsMapDB(

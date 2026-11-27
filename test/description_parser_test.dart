@@ -17,12 +17,10 @@ void main() {
     group('createDataStructure()', () {
       test('coverts list of descriptions records to map', () async {
         when(() => mockFileLoaderService.loadData(filePath: 'fake')).thenReturn(mockUsdaFile);
-        when(() => mockFileLoaderService.outputFolderName)
-            .thenReturn(DateTime.now().microsecondsSinceEpoch.toString());
+        when(() => mockFileLoaderService.outputFolderName).thenReturn(DateTime.now().microsecondsSinceEpoch.toString());
 
         const expected = {
-          167512:
-              'Pillsbury Golden Layer Buttermilk Biscuits, Artificial Flavor, refrigerated dough',
+          167512: 'Pillsbury Golden Layer Buttermilk Biscuits, Artificial Flavor, refrigerated dough',
           167513: 'Pillsbury, Cinnamon Rolls with Icing, refrigerated dough',
           // excluded category
           // 167514:
@@ -48,8 +46,7 @@ void main() {
 
       test('fileLoader writeFileByType is called when writeFile is true', () async {
         when(() => mockFileLoaderService.loadData(filePath: 'fake')).thenReturn(mockUsdaFile);
-        when(() => mockFileLoaderService.outputFolderName)
-            .thenReturn(DateTime.now().microsecondsSinceEpoch.toString());
+        when(() => mockFileLoaderService.outputFolderName).thenReturn(DateTime.now().microsecondsSinceEpoch.toString());
 
         when(
           () => mockFileLoaderService.writeFileByType(
@@ -82,8 +79,7 @@ void main() {
       });
       test('fileLoader methods are not called when writeFile is false', () async {
         when(() => mockFileLoaderService.loadData(filePath: 'fake')).thenReturn(mockUsdaFile);
-        when(() => mockFileLoaderService.outputFolderName)
-            .thenReturn(DateTime.now().microsecondsSinceEpoch.toString());
+        when(() => mockFileLoaderService.outputFolderName).thenReturn(DateTime.now().microsecondsSinceEpoch.toString());
 
         when(
           () => mockFileLoaderService.writeFileByType(
@@ -115,8 +111,7 @@ void main() {
 
       test('Throws ArgumentError', () async {
         when(() => mockFileLoaderService.loadData(filePath: 'fake')).thenReturn(mockUsdaFile);
-        when(() => mockFileLoaderService.outputFolderName)
-            .thenReturn(DateTime.now().microsecondsSinceEpoch.toString());
+        when(() => mockFileLoaderService.outputFolderName).thenReturn(DateTime.now().microsecondsSinceEpoch.toString());
         final descriptions = DescriptionParser();
         final dbParser = DBParser.init(filePath: 'fake', fileService: mockFileLoaderService);
         // await descriptions.createDataStructure(
@@ -139,10 +134,7 @@ void main() {
     group('createOriginalDescriptionRecords()', () {
       test('populates the correct records', () {
         const expectedResults = <DescriptionRecord>[
-          (
-            167512,
-            'Pillsbury Golden Layer Buttermilk Biscuits, Artificial Flavor, refrigerated dough'
-          ),
+          (167512, 'Pillsbury Golden Layer Buttermilk Biscuits, Artificial Flavor, refrigerated dough'),
           (167513, 'Pillsbury, Cinnamon Rolls with Icing, refrigerated dough'),
           // Excluded category
           // (
@@ -173,10 +165,7 @@ void main() {
         const d = DeepCollectionEquality();
         const expected = (
           91,
-          (
-            111114,
-            "Apples, raw, red delicious, with skin (Includes foods for USDA's Food Distribution Program)"
-          )
+          (111114, "Apples, raw, red delicious, with skin (Includes foods for USDA's Food Distribution Program)")
         );
         expect(d.equals(res, expected), true);
       });
@@ -195,8 +184,7 @@ void main() {
       });
       test('writeByType is called', () async {
         when(() => mockFileLoaderService.loadData(filePath: 'fake')).thenReturn(mockUsdaFile);
-        when(() => mockFileLoaderService.outputFolderName)
-            .thenReturn(DateTime.now().microsecondsSinceEpoch.toString());
+        when(() => mockFileLoaderService.outputFolderName).thenReturn(DateTime.now().microsecondsSinceEpoch.toString());
 
         when(
           () => mockFileLoaderService.writeFileByType(
@@ -307,12 +295,10 @@ void main() {
 
   group('parseDescriptionsFromTxtFile()', () {
     test('coverts list of descriptions records to map', () {
-      when(() => mockFileLoaderService.loadData(filePath: 'fake'))
-          .thenReturn(mockDescriptionTxtFile);
+      when(() => mockFileLoaderService.loadData(filePath: 'fake')).thenReturn(mockDescriptionTxtFile);
 
       const expected = {
-        167512:
-            'Pillsbury Golden Layer Buttermilk Biscuits, (Artificial Flavor,) refrigerated dough',
+        167512: 'Pillsbury Golden Layer Buttermilk Biscuits, (Artificial Flavor,) refrigerated dough',
         167513: 'Pillsbury, Cinnamon Rolls with Icing, 100% refrigerated dough',
         167514: 'Kraft Foods, Shake N Bake Original Recipe, Coating for Pork, dry, 2% milk',
       };

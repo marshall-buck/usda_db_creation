@@ -48,15 +48,13 @@ class FileService {
   final String pathToFiles = p.join('lib', 'db');
 
   /// The file name for the original USDA database file.
-  late final String fileNameOriginalDBFile =
-      p.join(pathToFiles, 'do_not_delete', 'original_usda.json');
+  late final String fileNameOriginalDBFile = p.join(pathToFiles, 'do_not_delete', 'original_usda.json');
 
   /// The file name for the nutrient CSV file.
   late final String fileNameNutrientsCsv = p.join(pathToFiles, 'do_not_delete', 'nutrient.csv');
 
   /// The file name for the original nutrient CSV file, converted to JSON.
-  late final String fileNameNutrientsMap =
-      p.join(pathToFiles, 'do_not_delete', 'original_nutrient_csv.json');
+  late final String fileNameNutrientsMap = p.join(pathToFiles, 'do_not_delete', 'original_nutrient_csv.json');
 
   /// The file name for the duplicate phrases file.
   static const fileNameDuplicatePhrases = 'duplicate_phrases';
@@ -134,8 +132,7 @@ class FileService {
         outputFolderName,
         '${filePrefix}_$fileName.json',
       ); //'$pathToFiles/$filePrefix/$fileName.json';
-      final convertedMap =
-          convertKeysToStrings ? mapContents.deepConvertMapKeyToString() : mapContents;
+      final convertedMap = convertKeysToStrings ? mapContents.deepConvertMapKeyToString() : mapContents;
       await _writeJsonFile(filePath: mapFilePath, contents: convertedMap);
     }
   }

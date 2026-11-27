@@ -27,10 +27,7 @@ const mockDescriptionRecords = [
   (111111, 'George Weston Bakeries, Thomas English Muffins'),
   (111112, "Pears, raw, green anjou (Includes foods for USDA's Food Distribution Program)"),
   (111113, "Apples, raw, fuji, with skin (Includes foods for USDA's Food Distribution Program)"),
-  (
-    111114,
-    "Apples, raw, red delicious, with skin (Includes foods for USDA's Food Distribution Program)"
-  ),
+  (111114, "Apples, raw, red delicious, with skin (Includes foods for USDA's Food Distribution Program)"),
   (123456, 'The quick brown fox jumps over the lazy dog. '),
   (234567, 'In a distant galaxy, stars shimmered like diamonds.'),
   (345678, 'A mysterious melody echoed through the ancient forest.'),

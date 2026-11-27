@@ -246,8 +246,7 @@ class DBParser {
       }
       final foodNutrients = foodItem['foodNutrients'] as List<dynamic>;
       for (final nutrient in foodNutrients) {
-        final nutrientJson =
-            (nutrient as Map<dynamic, dynamic>)['nutrient'] as Map<dynamic, dynamic>;
+        final nutrientJson = (nutrient as Map<dynamic, dynamic>)['nutrient'] as Map<dynamic, dynamic>;
         nutrientIds.add(nutrientJson['id'] as int);
       }
     }

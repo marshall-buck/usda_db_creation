@@ -70,11 +70,8 @@ void main() {
 
     group('foodCategories', () {
       test('matches every code and description in food_category.csv', () {
-        final rows = File('food_category.csv')
-            .readAsLinesSync()
-            .skip(1)
-            .where((line) => line.trim().isNotEmpty)
-            .map((line) {
+        final rows =
+            File('food_category.csv').readAsLinesSync().skip(1).where((line) => line.trim().isNotEmpty).map((line) {
           final match = RegExp(r'^"\d+","(\d+)","(.*)"$').firstMatch(line)!;
           return MapEntry(int.parse(match.group(1)!), match.group(2)!);
         });
