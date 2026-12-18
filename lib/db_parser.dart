@@ -162,6 +162,9 @@ class DBParser {
   /// Returns: `Map<String, num>` where each key is a nutrient id and each
   /// value is the amount.
   ///
+  /// Only ids that are keys of [Nutrient.originalNutrientTableEdit] are kept;
+  /// any other id, such as `1062` (energy in kJ), is skipped.
+  ///
   /// Throws on a unit mismatch rather than skipping the row, and that is
   /// deliberate. The amounts are written bare, with the unit implied by
   /// [Nutrient.originalNutrientTableEdit], so a row whose `unitName` disagrees
@@ -171,7 +174,7 @@ class DBParser {
   ///
   /// Nutrients with an amount of zero are left out on purpose, so an absent key
   /// means "no meaningful amount" rather than "not measured". The source always
-  /// supplies an `amount`, and 3,387 of the kept rows are an explicit zero, so
+  /// supplies an `amount`, and 157,211 of the kept rows are an explicit zero, so
   /// dropping them keeps the published db smaller and the consumer treats a
   /// missing key as zero either way.
   Map<String, num> createNutrientsMap({
@@ -184,16 +187,12 @@ class DBParser {
       final nutrientJson = originalNutrient['nutrient'] as Map<String, dynamic>;
 
       final nutrientId = nutrientJson['id'] as int?;
-      if (nutrientId == null || !_findNutrient(nutrientId)) continue;
+      if (nutrientId == null) continue;
+
+      final originalNutrientUnit = Nutrient.originalNutrientTableEdit[nutrientId]?['unit'];
+      if (originalNutrientUnit == null) continue;
 
       final unit = nutrientJson['unitName'] as String;
-      final originalNutrientUnit = Nutrient.originalNutrientTableEdit[nutrientId]?['unit'];
-      if (originalNutrientUnit == null) {
-        throw StateError(
-          'Nutrient id $nutrientId is in keepTheseNutrients but has no unit in '
-          'Nutrient.originalNutrientTableEdit',
-        );
-      }
       if (unit.toLowerCase() != originalNutrientUnit.toLowerCase()) {
         throw Exception(
           'unit mismatch id: $nutrientId unit: $unit \n  originalNutrient: $originalNutrient',
@@ -211,16 +210,6 @@ class DBParser {
     }
 
     return nutrientsMap;
-  }
-
-  /// Checks if nutrient is in [Nutrient.keepTheseNutrients].
-  ///
-  /// Parameters:
-  /// [nutrientId] - the id of the nutrient to be included.
-  ///
-  /// Returns [bool].
-  bool _findNutrient(int nutrientId) {
-    return Nutrient.keepTheseNutrients.contains(nutrientId);
   }
 
   /// Creates a set of id's from the nutrients in the original database.

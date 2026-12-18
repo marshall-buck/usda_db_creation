@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2.1.0
+
+- `foods_db.json` now includes every nutrient in
+  `Nutrient.originalNutrientTableEdit`: 148 ids, up from the 93 in
+  `Nutrient.keepTheseNutrients`. Most of the new ids are individual fatty acids
+  and sterols, and the most nutrients on one food goes from 81 to 122. Only
+  `1062` (energy, kJ) is still dropped.
+- `Nutrient.keepTheseNutrients` is commented out, kept for future use in
+  usda_db_package.
+- A nutrient id that is not in `Nutrient.originalNutrientTableEdit` is now
+  skipped instead of throwing a `StateError`.
+
 ## 2.0.1
 
 - `food_categories.json` is no longer written. The category table is now the

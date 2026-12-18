@@ -33,16 +33,24 @@ example `lib/db/2024-10-21_20_05_15.765190/765190_foods_db.json`. The
 `autocomplete_hash.json` and `file_manifest.txt`. With `extras: true` every file
 listed under [Behind the scenes](#behind-the-scenes) is written as well.
 
+## 2.1.0: every nutrient in `Nutrient.originalNutrientTableEdit`
+
+`foods_db.json` now includes every nutrient id in
+`Nutrient.originalNutrientTableEdit`: 148 ids, up from the 93 in the old
+`Nutrient.keepTheseNutrients` list, which is now commented out. Only `1062`
+(energy in kJ) is still dropped. The record format is unchanged, so a reader
+that already resolves ids with its own copy of the table needs no changes.
+
 ## Breaking change in 2.0.0: `foods_db.json` keys
 
 The keys inside each food record are now single characters, to keep the file
 small. Anything reading `foods_db.json` must be updated:
 
-| Before        | Now | Value                                              |
-| ------------- | --- | -------------------------------------------------- |
-| `description` | `d` | the food description                               |
+| Before        | Now | Value                                                  |
+| ------------- | --- | --------------------------------------------------     |
+| `description` | `d` | the food description                                   |
 | *(new)*       | `c` | the food category code, see `FoodModel.foodCategories` |
-| `nutrients`   | `n` | the nutrients map                                  |
+| `nutrients`   | `n` | the nutrients map                                      |
 
 ## The intended output is 3 files
 
@@ -56,7 +64,8 @@ small. Anything reading `foods_db.json` must be updated:
      `FoodModel.foodCategories` table, the same way nutrient ids resolve with
      `Nutrient.originalNutrientTableEdit`; no categories file is written.
    - The nutrients map is structured so that the key is the id of the
-     nutrient and the value is the amount.
+     nutrient and the value is the amount. Every id is a key of
+     `Nutrient.originalNutrientTableEdit`.
    - All keys are strings, since they are json object keys.
 
    ```text
@@ -262,7 +271,9 @@ real ones. The same four run through every step: `apple` appears in `1` and `2`,
    `FoodModel.foodCategories`, and
    an unknown category stops the run with a `StateError`.
 
-   Only the nutrient ids in `Nutrient.keepTheseNutrients` are kept, and a
+   Only the nutrient ids in `Nutrient.originalNutrientTableEdit` are kept (148
+   of the 149 ids in the source; `1062`, energy in kJ, is dropped), a row whose
+   unit disagrees with that table stops the run, and a
    nutrient is only written if its amount is greater than zero, so a missing
    nutrient and an amount of zero are not distinguished in the output.
 

@@ -34,10 +34,47 @@ void main() {
 
         for (final entry in result.entries) {
           final nutrient = Nutrient.fromJsonEntry(MapEntry(entry.key, entry.value));
-          expect(Nutrient.keepTheseNutrients.contains(nutrient.id), true);
+          expect(Nutrient.originalNutrientTableEdit.containsKey(nutrient.id), true);
           expect(nutrient.amount, greaterThan(0));
           expect(nutrient.id, isNot(9999));
         }
+        expect(result.containsKey('1062'), false);
+      });
+
+      test('keeps an id that is only in originalNutrientTableEdit and skips 1062', () {
+        when(() => mockFileLoaderService.loadData(filePath: 'fake')).thenReturn(mockUsdaFile);
+        final dbParser = DBParser.init(filePath: 'fake', fileService: mockFileLoaderService);
+        final result = dbParser.createNutrientsMap(
+          listOfNutrients: [
+            {
+              'nutrient': {'id': 1265, 'unitName': 'g'},
+              'amount': 1.5,
+            },
+            {
+              'nutrient': {'id': 1062, 'unitName': 'kJ'},
+              'amount': 1380,
+            },
+          ],
+        );
+
+        expect(result, {'1265': 1.5});
+      });
+
+      test('throws on a unit mismatch', () {
+        when(() => mockFileLoaderService.loadData(filePath: 'fake')).thenReturn(mockUsdaFile);
+        final dbParser = DBParser.init(filePath: 'fake', fileService: mockFileLoaderService);
+
+        expect(
+          () => dbParser.createNutrientsMap(
+            listOfNutrients: [
+              {
+                'nutrient': {'id': 1265, 'unitName': 'mg'},
+                'amount': 1.5,
+              },
+            ],
+          ),
+          throwsException,
+        );
       });
     });
     group('createFoodsMap() - ', () {
